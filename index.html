@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#C41E3A" />
+<meta name="description" content="Georgian Pub — ქართული პაბი • ციფრული მენიუ / Digital Menu / Цифровое меню" />
+<title>Georgian Pub • ქართული პაბი</title>
+
+<!-- Fonts: Playfair Display (Latin display serif) + Manrope (clean sans). -->
+<!-- Noto Serif/Sans Georgian are the per-glyph fallbacks for Georgian script. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+Georgian:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   Bright white canvas, crimson accents, structured & airy.
+   ============================================================ */
+:root{
+  --bg:           #FFFFFF;
+  --bg-soft:      #FAFAF8;
+  --bg-tint:      #FCF6F3;        /* faint warm red tint for panels */
+  --ink:          #1A1413;        /* near-black body text */
+  --ink-soft:     #6B625F;        /* muted gray for secondary text */
+  --ink-faint:    #A89F9B;        /* tertiary / russian line */
+  --line:         #ECE7E3;        /* hairline dividers */
+  --line-strong:  #E0D8D2;
+  --red:          #C41E3A;        /* primary crimson accent */
+  --red-deep:     #A61D2E;        /* deep red for hovers / headings */
+  --red-wash:     #FBEDEF;        /* pale red chip background */
+  --shadow-sm:    0 1px 2px rgba(26,20,19,.04), 0 2px 8px rgba(26,20,19,.04);
+  --shadow-md:    0 8px 30px rgba(26,20,19,.08);
+  --shadow-red:   0 8px 24px rgba(196,30,58,.20);
+  --serif:        'Playfair Display','Noto Serif Georgian',Georgia,serif;
+  --sans:         'Manrope','Noto Sans Georgian',-apple-system,sans-serif;
+  --radius:       16px;
+  --radius-sm:    11px;
+  --maxw:         960px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{ max-width:100%; display:block; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:32px 24px 56px;
+  overflow:hidden;
+  background:
+    radial-gradient(120% 80% at 50% -10%, var(--bg-tint) 0%, transparent 55%),
+    var(--bg);
+}
+/* subtle dotted texture for atmosphere on the white canvas */
+.hero::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image:radial-gradient(rgba(196,30,58,.05) 1px, transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 30%, #000 0%, transparent 70%);
+          mask-image:radial-gradient(120% 90% at 50% 30%, #000 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero__inner{ position:relative; z-index:2; max-width:680px; }
+
+.hero__eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:.72rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--red);
+  padding:9px 18px;
+  border:1px solid var(--line-strong);
+  border-radius:100px;
+  background:rgba(255,255,255,.7);
+  backdrop-filter:blur(4px);
+  margin-bottom:30px;
+  animation:fade-up .7s .05s both;
+}
+.hero__eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--red); box-shadow:0 0 0 4px var(--red-wash); }
+
+.hero__title{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(2.9rem, 9vw, 5.4rem);
+  line-height:1.02;
+  letter-spacing:-.01em;
+  color:var(--ink);
+  animation:fade-up .7s .12s both;
+}
+.hero__title .accent{
+  display:block;
+  color:var(--red);
+  font-style:italic;
+}
+.hero__sub{
+  margin:24px auto 0;
+  max-width:30ch;
+  font-size:clamp(1rem,2.6vw,1.18rem);
+  color:var(--ink-soft);
+  font-weight:500;
+  animation:fade-up .7s .2s both;
+}
+.hero__langs{
+  margin-top:14px;
+  font-size:.8rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-faint); font-weight:600;
+  animation:fade-up .7s .26s both;
+}
+.hero__cta{
+  display:inline-flex; align-items:center; gap:10px;
+  margin-top:38px;
+  background:var(--red);
+  color:#fff;
+  font-weight:700; font-size:1rem; letter-spacing:.01em;
+  padding:16px 34px;
+  border-radius:100px;
+  box-shadow:var(--shadow-red);
+  transition:transform .25s ease, background .25s ease, box-shadow .25s ease;
+  animation:fade-up .7s .32s both;
+}
+.hero__cta:hover{ background:var(--red-deep); transform:translateY(-2px); box-shadow:0 12px 30px rgba(196,30,58,.3); }
+.hero__cta:active{ transform:translateY(0); }
+.hero__cta svg{ transition:transform .25s ease; }
+.hero__cta:hover svg{ transform:translateY(3px); }
+
+.hero__meta{
+  position:absolute; bottom:26px; left:0; right:0;
+  display:flex; flex-wrap:wrap; gap:10px 26px; justify-content:center;
+  font-size:.85rem; font-weight:600; color:var(--ink-soft);
+  z-index:2;
+  animation:fade-up .7s .4s both;
+}
+.hero__meta span{ display:inline-flex; align-items:center; gap:7px; }
+.hero__meta .star{ color:var(--red); }
+
+@keyframes fade-up{ from{ opacity:0; transform:translateY(22px);} to{ opacity:1; transform:none;} }
+
+/* ============================================================
+   STICKY MENU NAV (tabs + search + language)
+   ============================================================ */
+.menubar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.menubar__row{
+  max-width:var(--maxw); margin:0 auto;
+  padding:14px 20px 0;
+}
+.menubar__head{
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  margin-bottom:12px;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--serif); font-weight:700; font-size:1.15rem; color:var(--ink);
+}
+.brand .mark{
+  width:30px; height:30px; border-radius:8px;
+  background:var(--red); color:#fff;
+  display:grid; place-items:center;
+  font-size:1rem; box-shadow:var(--shadow-red);
+}
+/* Language switch (controls interface chrome only) */
+.langswitch{ display:inline-flex; background:var(--bg-soft); border:1px solid var(--line); border-radius:100px; padding:3px; }
+.langswitch button{
+  font-size:.74rem; font-weight:700; letter-spacing:.05em;
+  padding:6px 12px; border-radius:100px; color:var(--ink-soft);
+  transition:color .2s, background .2s;
+}
+.langswitch button.active{ background:var(--red); color:#fff; }
+
+/* search */
+.search{
+  position:relative; margin-bottom:14px;
+}
+.search input{
+  width:100%;
+  font-family:var(--sans); font-size:1rem; color:var(--ink);
+  padding:13px 16px 13px 46px;
+  background:var(--bg-soft);
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius-sm);
+  transition:border .2s, box-shadow .2s, background .2s;
+}
+.search input::placeholder{ color:var(--ink-faint); }
+.search input:focus{ outline:none; border-color:var(--red); background:#fff; box-shadow:0 0 0 4px var(--red-wash); }
+.search svg{ position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--ink-faint); }
+.search__clear{
+  position:absolute; right:10px; top:50%; transform:translateY(-50%);
+  width:26px; height:26px; border-radius:50%;
+  display:none; place-items:center; color:var(--ink-soft); background:var(--line);
+}
+.search__clear.show{ display:grid; }
+
+/* category tabs */
+.tabs{
+  display:flex; gap:8px; overflow-x:auto;
+  padding-bottom:14px;
+  scrollbar-width:none; -ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch;
+}
+.tabs::-webkit-scrollbar{ display:none; }
+.tab{
+  flex:0 0 auto;
+  font-size:.9rem; font-weight:700; letter-spacing:.01em;
+  padding:9px 18px;
+  border-radius:100px;
+  color:var(--ink-soft);
+  background:var(--bg-soft);
+  border:1px solid var(--line);
+  white-space:nowrap;
+  transition:all .22s ease;
+}
+.tab:hover{ color:var(--red); border-color:var(--line-strong); }
+.tab.active{
+  color:#fff; background:var(--red); border-color:var(--red);
+  box-shadow:var(--shadow-red);
+}
+
+/* ============================================================
+   MENU CONTENT
+   ============================================================ */
+.menu{
+  max-width:var(--maxw); margin:0 auto;
+  padding:40px 20px 0;
+}
+.section{ margin-bottom:46px; scroll-margin-top:150px; }
+.section__head{
+  display:flex; align-items:baseline; gap:14px;
+  margin-bottom:22px;
+}
+.section__num{
+  font-family:var(--serif); font-style:italic; font-weight:600;
+  font-size:1.1rem; color:var(--red);
+  min-width:34px;
+}
+.section__titles{ flex:1; }
+.section__title{
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(1.5rem,4.5vw,2rem); line-height:1.1; color:var(--ink);
+}
+.section__sub{
+  font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-faint); margin-top:5px;
+}
+.section__rule{
+  flex:1; height:1px; background:var(--line); align-self:center;
+}
+
+/* item list */
+.items{ display:grid; gap:2px; }
+.item{
+  display:flex; align-items:flex-start; gap:18px;
+  padding:15px 16px;
+  border-radius:var(--radius-sm);
+  transition:background .2s ease, transform .2s ease;
+}
+.item:hover{ background:var(--bg-tint); }
+.item__body{ flex:1; min-width:0; }
+.item__name{
+  font-family:var(--serif); font-weight:600;
+  font-size:1.18rem; color:var(--ink); line-height:1.25;
+}
+.item__alt{
+  display:flex; flex-wrap:wrap; gap:4px 12px;
+  margin-top:3px;
+  font-size:.85rem; color:var(--ink-soft); font-weight:500;
+}
+.item__alt .ru{ color:var(--ink-faint); }
+/* dotted leader connecting name to price */
+.item__lead{
+  flex:1; min-width:14px; align-self:flex-end; margin-bottom:7px;
+  border-bottom:1.5px dotted var(--line-strong);
+  height:1px;
+}
+.item__prices{
+  display:flex; flex-direction:column; align-items:flex-end; gap:3px;
+  white-space:nowrap;
+}
+.price{
+  display:inline-flex; align-items:baseline; gap:5px;
+  font-family:var(--sans); font-weight:800;
+  font-size:1.1rem; color:var(--red-deep);
+}
+.price .cur{ font-size:.78rem; font-weight:700; color:var(--red); }
+.price__tag{
+  font-size:.62rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-faint); margin-right:4px;
+}
+.price.bottle{ font-size:.95rem; color:var(--ink-soft); }
+.price.bottle .cur{ color:var(--ink-faint); }
+
+/* empty search state */
+.empty{
+  display:none; text-align:center; padding:60px 20px;
+  color:var(--ink-soft);
+}
+.empty.show{ display:block; }
+.empty__icon{ font-size:2.4rem; color:var(--line-strong); margin-bottom:10px; }
+.empty strong{ display:block; color:var(--ink); font-size:1.15rem; font-family:var(--serif); margin-bottom:4px; }
+
+/* highlight matched text */
+mark{ background:var(--red-wash); color:var(--red-deep); border-radius:3px; padding:0 2px; }
+
+/* reveal-on-scroll */
+.reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+.reveal.in{ opacity:1; transform:none; }
+
+/* ============================================================
+   CONTACT / FOOTER
+   ============================================================ */
+.contact{
+  margin-top:30px;
+  background:var(--bg-soft);
+  border-top:1px solid var(--line);
+}
+.contact__inner{
+  max-width:var(--maxw); margin:0 auto;
+  padding:54px 20px 40px;
+  display:grid; gap:34px;
+  grid-template-columns:1fr 1fr;
+}
+.contact__title{
+  font-family:var(--serif); font-weight:700;
+  font-size:clamp(1.6rem,5vw,2.2rem); color:var(--ink); margin-bottom:6px;
+}
+.contact__title .accent{ color:var(--red); font-style:italic; }
+.contact__lead{ color:var(--ink-soft); font-weight:500; max-width:34ch; margin-bottom:26px; }
+.info{ display:grid; gap:16px; }
+.info__row{ display:flex; align-items:flex-start; gap:13px; }
+.info__ic{
+  flex:0 0 38px; height:38px; border-radius:10px;
+  display:grid; place-items:center;
+  background:var(--red-wash); color:var(--red);
+}
+.info__row a, .info__row span{ color:var(--ink); font-weight:600; text-decoration:none; }
+.info__row small{ display:block; color:var(--ink-faint); font-weight:600; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; }
+.info__row a:hover{ color:var(--red); }
+.rating-pill{
+  display:inline-flex; align-items:center; gap:8px;
+  margin-top:8px;
+  background:#fff; border:1px solid var(--line-strong); border-radius:100px;
+  padding:8px 16px; font-weight:700; color:var(--ink);
+  box-shadow:var(--shadow-sm);
+}
+.rating-pill b{ color:var(--red); font-size:1.05rem; }
+.rating-pill .stars{ color:var(--red); letter-spacing:1px; }
+.rating-pill small{ color:var(--ink-faint); font-weight:600; }
+
+.map{
+  border-radius:var(--radius); overflow:hidden;
+  border:1px solid var(--line-strong); box-shadow:var(--shadow-sm);
+  min-height:280px; height:100%;
+}
+.map iframe{ width:100%; height:100%; min-height:280px; border:0; display:block; filter:saturate(.9); }
+
+.footer{
+  border-top:1px solid var(--line);
+  text-align:center; padding:26px 20px;
+  font-size:.82rem; color:var(--ink-faint); font-weight:600;
+}
+.footer .heart{ color:var(--red); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:680px){
+  .contact__inner{ grid-template-columns:1fr; }
+  .item{ gap:12px; padding:14px 10px; }
+  .item__lead{ display:none; }
+  .hero__meta{ position:static; margin-top:40px; }
+  .section__rule{ display:none; }
+}
+@media (max-width:380px){
+  .item__name{ font-size:1.08rem; }
+}
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; scroll-behavior:auto; }
+  .reveal{ opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero">
+  <div class="hero__inner">
+    <span class="hero__eyebrow"><span class="dot"></span><span data-i18n="eyebrow">ქუთაისი • Since the first toast</span></span>
+    <h1 class="hero__title">
+      <span data-i18n="welcome">მოგესალმებით</span>
+      <span class="accent">Georgian Pub</span>
+    </h1>
+    <p class="hero__sub" data-i18n="tagline">ნამდვილი ქართული სუფრა, კრაფტ ლუდი და ქვევრის ღვინო — ქალაქის გულში.</p>
+    <p class="hero__langs">ქართული · English · Русский</p>
+    <a class="hero__cta" href="#menu" id="ctaScroll">
+      <span data-i18n="viewMenu">მენიუს ნახვა</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+  </div>
+  <div class="hero__meta">
+    <span><span class="star">★</span> 4.9 <small style="color:var(--ink-faint);font-weight:600">(54)</small></span>
+    <span data-i18n="price">20–30 ₾ / ადამიანზე</span>
+    <span>📍 Pushkin St. 6, ქუთაისი</span>
+  </div>
+</header>
+
+<!-- ============================ MENU NAV ============================ -->
+<nav class="menubar" id="menubar">
+  <div class="menubar__row">
+    <div class="menubar__head">
+      <div class="brand"><span class="mark">G</span> Georgian Pub</div>
+      <div class="langswitch" id="langswitch">
+        <button data-lang="ka" class="active">ქარ</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="ru">РУ</button>
+      </div>
+    </div>
+
+    <div class="search">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" id="search" data-i18n-ph="searchPh" placeholder="ძიება მენიუში…" autocomplete="off" />
+      <button class="search__clear" id="searchClear" aria-label="clear">✕</button>
+    </div>
+
+    <div class="tabs" id="tabs"><!-- tabs injected by JS --></div>
+  </div>
+</nav>
+
+<!-- ============================ MENU ============================ -->
+<main class="menu" id="menu"><!-- sections injected by JS --></main>
+
+<div class="empty" id="empty">
+  <div class="empty__icon">🔍</div>
+  <strong data-i18n="emptyTitle">ვერაფერი მოიძებნა</strong>
+  <span data-i18n="emptyText">სცადეთ სხვა საძიებო სიტყვა.</span>
+</div>
+
+<!-- ============================ CONTACT ============================ -->
+<section class="contact">
+  <div class="contact__inner">
+    <div>
+      <h2 class="contact__title"><span data-i18n="visitUs">გვესტუმრეთ</span> <span class="accent">·</span></h2>
+      <p class="contact__lead" data-i18n="visitLead">ქუთაისის ცენტრში, ფუშკინის ქუჩაზე. გელოდებით ცხელ კერძებსა და ცივ სასმელებზე.</p>
+
+      <div class="info">
+        <div class="info__row">
+          <span class="info__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><small data-i18n="lblAddress">მისამართი</small><span>6 Alexander Pushkin St., ქუთაისი</span></div>
+        </div>
+        <div class="info__row">
+          <span class="info__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.4-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg></span>
+          <div><small data-i18n="lblPhone">ტელეფონი</small><a href="tel:+995568751875">568 75 18 75</a></div>
+        </div>
+        <div class="info__row">
+          <span class="info__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><small data-i18n="lblHours">სამუშაო საათები</small><span data-i18n="hours">ყოველდღე · დახურვა 00:00</span></div>
+        </div>
+      </div>
+
+      <div class="rating-pill">
+        <b>4.9</b><span class="stars">★★★★★</span><small data-i18n="reviews">54 მიმოხილვა · Google</small>
+      </div>
+    </div>
+
+    <div class="map">
+      <iframe
+        title="Georgian Pub map"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=6+Alexander+Pushkin+Street,+Kutaisi,+Georgia&output=embed"></iframe>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span data-i18n="footer">Georgian Pub © 2026 · დამზადებულია</span> <span class="heart">♥</span> <span data-i18n="footer2">ქუთაისში</span>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   1) MENU DATA  —  trilingual (ka / en / ru)
+   price: single number  →  one price
+   price: [glass, bottle] →  two prices (per-glass / bottle)
+   ============================================================ */
+const TABS = [
+  { id:'hot',     ka:'ყავა & ცხელი',          en:'Coffee & Hot',        ru:'Кофе и горячее' },
+  { id:'soft',    ka:'გამაგრილებელი',          en:'Soft Drinks',         ru:'Безалкогольные' },
+  { id:'beerwine',ka:'ლუდი & ღვინო',           en:'Beer & Wine',         ru:'Пиво и вино' },
+  { id:'spirits', ka:'მაგარი & კოქტეილი',      en:'Spirits & Cocktails', ru:'Крепкое и коктейли' },
+];
+
+const MENU = [
+  /* ---- HOT ---- */
+  { tab:'hot', num:'I', ka:'ყავა', en:'Coffee', ru:'Кофе', items:[
+    { ka:'ამერიკანო', en:'Americano', ru:'Американо', price:5.00 },
+    { ka:'კაპუჩინო', en:'Cappuccino', ru:'Капучино', price:6.00 },
+    { ka:'ლატე', en:'Latte', ru:'Латте', price:6.50 },
+    { ka:'თურქული ყავა', en:'Turkish Coffee', ru:'Турецкий кофе', price:3.50 },
+    { ka:'ყინვიანი ყავა', en:'Ice Coffee', ru:'Ледяной кофе', price:7.00 },
+  ]},
+  { tab:'hot', num:'II', ka:'ცხელი სასმელები', en:'Hot Drinks', ru:'Горячие напитки', items:[
+    { ka:'ჩაი', en:'Tea', ru:'Чай', price:5.00 },
+    { ka:'ცხელი შოკოლადი', en:'Hot Chocolate', ru:'Горячий шоколад', price:6.00 },
+  ]},
+
+  /* ---- SOFT ---- */
+  { tab:'soft', num:'III', ka:'გამაგრილებელი სასმელები', en:'Soft Drinks', ru:'Безалкогольные напитки', items:[
+    { ka:'წყალი', en:'Water', ru:'Вода', price:2.50 },
+    { ka:'მინერალური წყალი', en:'Mineral Water', ru:'Минеральная вода', price:3.00 },
+    { ka:'ნატურალური წვენი', en:'Juice', ru:'Сок', price:4.00 },
+    { ka:'ლიმონათი', en:'Lemonade', ru:'Лимонад', price:3.50 },
+    { ka:'ბორჯომი', en:'Borjomi', ru:'Боржоми', price:3.00 },
+    { ka:'კოკა-კოლა', en:'Coca-Cola', ru:'Кока-Кола', price:3.00 },
+    { ka:'ტონიკი', en:'Tonic', ru:'Тоник', price:3.50 },
+  ]},
+
+  /* ---- BEER & WINE ---- */
+  { tab:'beerwine', num:'IV', ka:'ლუდი', en:'Beer', ru:'Пиво', items:[
+    { ka:'ჩამოსასხმელი ლუდი', en:'Draught Beer', ru:'Разливное пиво', price:5.00 },
+    { ka:'ბოთლის ლუდი', en:'Bottled Beer', ru:'Бутылочное пиво', price:6.00 },
+  ]},
+  { tab:'beerwine', num:'V', ka:'თეთრი ღვინო', en:'White Wine', ru:'Белое вино', items:[
+    { ka:'რქაწითელი (ქვევრი)', en:'Rkatsiteli (Qvevri)', ru:'Ркацители (Квеври)', price:[7.00,35.00] },
+    { ka:'წინანდალი', en:'Tsinandali', ru:'Цинандали', price:[6.00,30.00] },
+    { ka:'მწვანე', en:'Mtsvane', ru:'Мцване', price:[6.50,32.00] },
+    { ka:'ქისი', en:'Kisi', ru:'Киси', price:[8.00,40.00] },
+  ]},
+  { tab:'beerwine', num:'VI', ka:'წითელი ღვინო', en:'Red Wine', ru:'Красное вино', items:[
+    { ka:'საფერავი (ქვევრი)', en:'Saperavi (Qvevri)', ru:'Саперави (Квеври)', price:[9.00,45.00] },
+    { ka:'საფერავი', en:'Saperavi', ru:'Саперави', price:[7.50,37.00] },
+    { ka:'ქინძმარაული', en:'Kindzmarauli', ru:'Киндзмараули', price:[8.50,42.00] },
+    { ka:'მუკუზანი', en:'Mukuzani', ru:'Мукузани', price:[9.00,45.00] },
+  ]},
+  { tab:'beerwine', num:'VII', ka:'ცქრიალა ღვინო', en:'Sparkling Wine', ru:'Игристое вино', items:[
+    { ka:'ბაგრატიონი', en:'Bagrationi', ru:'Багратиони', price:35.00 },
+  ]},
+
+  /* ---- SPIRITS & COCKTAILS ---- */
+  { tab:'spirits', num:'VIII', ka:'არაყი', en:'Vodka', ru:'Водка', items:[
+    { ka:'ხორტიცა', en:'Khortytsa', ru:'Хортица', price:[4.00,40.00] },
+    { ka:'ნემიროვი', en:'Nemiroff', ru:'Немиров', price:[4.50,45.00] },
+    { ka:'აბსოლუტი', en:'Absolut', ru:'Абсолют', price:[6.00,60.00] },
+    { ka:'ფინლანდია', en:'Finlandia', ru:'Финляндия', price:[6.00,60.00] },
+    { ka:'გრეი გუსი', en:'Grey Goose', ru:'Грей Гус', price:[12.00,120.00] },
+  ]},
+  { tab:'spirits', num:'IX', ka:'ბრენდი', en:'Brandy', ru:'Бренди', items:[
+    { ka:'სარაჯიშვილი VS', en:'Sarajishvili VS', ru:'Сараджишвили ВС', price:[6.50,65.00] },
+    { ka:'სარაჯიშვილი VSOP', en:'Sarajishvili VSOP', ru:'Сараджишвили ВСОП', price:[8.50,85.00] },
+    { ka:'სარაჯიშვილი XO', en:'Sarajishvili XO', ru:'Сараджишвили ХО', price:[14.00,140.00] },
+  ]},
+  { tab:'spirits', num:'X', ka:'ტეკილა', en:'Tequila', ru:'Текила', items:[
+    { ka:'ოლმეკა ბლანკო', en:'Olmeca Blanco', ru:'Ольмека Бланко', price:8.00 },
+    { ka:'ოლმეკა გოლდი', en:'Olmeca Gold', ru:'Ольмека Голд', price:9.00 },
+  ]},
+  { tab:'spirits', num:'XI', ka:'ჯინი', en:'Gin', ru:'Джин', items:[
+    { ka:'ბიფიტერი', en:'Beefeater', ru:'Бифитер', price:8.00 },
+  ]},
+  { tab:'spirits', num:'XII', ka:'კოქტეილები', en:'Cocktails', ru:'Коктейли', items:[
+    { ka:'აპეროლ შპრიცი', en:'Aperol Spritz', ru:'Апероль Шприц', price:14.00 },
+    { ka:'მოხიტო', en:'Mojito', ru:'Мохито', price:12.00 },
+    { ka:'მარგარიტა', en:'Margarita', ru:'Маргарита', price:12.00 },
+    { ka:'კოსმოპოლიტენი', en:'Cosmopolitan', ru:'Космополитен', price:11.00 },
+    { ka:'ლონგ აილენდი', en:'Long Island', ru:'Лонг Айленд', price:16.00 },
+    { ka:'პინა კოლადა', en:'Pina Colada', ru:'Пина Колада', price:13.00 },
+    { ka:'ჯინ ტონიკი', en:'Gin Tonic', ru:'Джин Тоник', price:10.00 },
+    { ka:'ტეკილა სანსაიზი', en:'Tequila Sunrise', ru:'Текила Санрайз', price:11.00 },
+    { ka:'ბი 52', en:'B-52', ru:'Б-52', price:9.00 },
+  ]},
+  { tab:'spirits', num:'XIII', ka:'ლიქიორი', en:'Liqueur', ru:'Ликер', items:[
+    { ka:'ბეილისი', en:'Baileys', ru:'Бейлис', price:8.50 },
+    { ka:'იაგერმაისტერი', en:'Jägermeister', ru:'Егермейстер', price:8.50 },
+    { ka:'მალიბუ', en:'Malibu', ru:'Малибу', price:7.50 },
+    { ka:'კაჰლუა', en:'Kahlua', ru:'Калуа', price:8.00 },
+  ]},
+  { tab:'spirits', num:'XIV', ka:'ვერმუტი', en:'Vermouth', ru:'Вермут', items:[
+    { ka:'მარტინი ბიანკო', en:'Martini Bianco', ru:'Мартини Бьянко', price:8.00 },
+    { ka:'მარტინი როსო', en:'Martini Rosso', ru:'Мартини Россо', price:8.00 },
+  ]},
+  { tab:'spirits', num:'XV', ka:'რომი', en:'Rum', ru:'Ром', items:[
+    { ka:'ბაკარდი ბლანკო', en:'Bacardi Blanco', ru:'Бакарди Бланко', price:8.50 },
+    { ka:'ბაკარდი ნეგრო', en:'Bacardi Negro', ru:'Бакарди Негро', price:9.00 },
+  ]},
+  { tab:'spirits', num:'XVI', ka:'ვისკი', en:'Whiskey', ru:'Виски', items:[
+    { ka:'ჯეიმსონი', en:'Jameson', ru:'Джеймсон', price:10.00 },
+    { ka:'ჯეკ დენიელსი', en:"Jack Daniel's", ru:'Джек Дэниелс', price:11.00 },
+    { ka:'ჩივას რეგალი 12', en:'Chivas Regal 12', ru:'Чивас Регал 12', price:14.00 },
+  ]},
+];
+
+/* ============================================================
+   2) UI STRINGS (interface chrome translations)
+   ============================================================ */
+const I18N = {
+  ka:{ eyebrow:'ქუთაისი • პირველი სადღეგრძელოდან', welcome:'მოგესალმებით', tagline:'ნამდვილი ქართული სუფრა, კრაფტ ლუდი და ქვევრის ღვინო — ქალაქის გულში.', viewMenu:'მენიუს ნახვა', price:'20–30 ₾ / ადამიანზე', searchPh:'ძიება მენიუში…', emptyTitle:'ვერაფერი მოიძებნა', emptyText:'სცადეთ სხვა საძიებო სიტყვა.', visitUs:'გვესტუმრეთ', visitLead:'ქუთაისის ცენტრში, ფუშკინის ქუჩაზე. გელოდებით ცხელ კერძებსა და ცივ სასმელებზე.', lblAddress:'მისამართი', lblPhone:'ტელეფონი', lblHours:'სამუშაო საათები', hours:'ყოველდღე · დახურვა 00:00', reviews:'54 მიმოხილვა · Google', footer:'Georgian Pub © 2026 · დამზადებულია', footer2:'ქუთაისში', glass:'ჭიქა', bottle:'ბოთლი' },
+  en:{ eyebrow:'Kutaisi • Since the first toast', welcome:'Welcome to', tagline:'Authentic Georgian feast, craft beer and qvevri wine — in the heart of the city.', viewMenu:'View Menu', price:'20–30 ₾ / person', searchPh:'Search the menu…', emptyTitle:'Nothing found', emptyText:'Try a different search term.', visitUs:'Visit Us', visitLead:'In the center of Kutaisi, on Pushkin Street. Waiting for you with hot dishes and cold drinks.', lblAddress:'Address', lblPhone:'Phone', lblHours:'Opening Hours', hours:'Daily · Closes 00:00', reviews:'54 reviews · Google', footer:'Georgian Pub © 2026 · Made with', footer2:'in Kutaisi', glass:'Glass', bottle:'Bottle' },
+  ru:{ eyebrow:'Кутаиси • С первого тоста', welcome:'Добро пожаловать в', tagline:'Настоящий грузинский стол, крафтовое пиво и вино из квеври — в сердце города.', viewMenu:'Смотреть меню', price:'20–30 ₾ / чел.', searchPh:'Поиск по меню…', emptyTitle:'Ничего не найдено', emptyText:'Попробуйте другой запрос.', visitUs:'Посетите нас', visitLead:'В центре Кутаиси, на улице Пушкина. Ждём вас с горячими блюдами и холодными напитками.', lblAddress:'Адрес', lblPhone:'Телефон', lblHours:'Часы работы', hours:'Ежедневно · Закрытие 00:00', reviews:'54 отзыва · Google', footer:'Georgian Pub © 2026 · Сделано с', footer2:'в Кутаиси', glass:'Бокал', bottle:'Бутылка' },
+};
+
+/* ============================================================
+   3) STATE + HELPERS
+   ============================================================ */
+let lang = 'ka';
+const $  = (s,c=document)=>c.querySelector(s);
+const $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+const money = n => Number(n).toFixed(2);
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* price renderer — single value OR [glass, bottle] with micro-labels */
+function priceHTML(price){
+  if(Array.isArray(price)){
+    return `
+      <span class="price"><span class="price__tag">${I18N[lang].glass}</span>${money(price[0])}<span class="cur">₾</span></span>
+      <span class="price bottle"><span class="price__tag">${I18N[lang].bottle}</span>${money(price[1])}<span class="cur">₾</span></span>`;
+  }
+  return `<span class="price">${money(price)}<span class="cur">₾</span></span>`;
+}
+
+/* ============================================================
+   4) RENDER  — tabs + sections
+   ============================================================ */
+function renderTabs(){
+  const wrap = $('#tabs');
+  wrap.innerHTML = TABS.map((t,i)=>
+    `<button class="tab${i===0?' active':''}" data-tab="${t.id}">${t[lang]}</button>`
+  ).join('');
+}
+
+function renderMenu(){
+  const main = $('#menu');
+  main.innerHTML = MENU.map(cat => {
+    const rows = cat.items.map(it => `
+      <div class="item" data-search="${esc((it.ka+' '+it.en+' '+it.ru).toLowerCase())}">
+        <div class="item__body">
+          <div class="item__name">${esc(it[lang])}</div>
+          <div class="item__alt">${altNames(it)}</div>
+        </div>
+        <span class="item__lead"></span>
+        <div class="item__prices">${priceHTML(it.price)}</div>
+      </div>`).join('');
+
+    return `
+      <section class="section reveal" data-tab="${cat.tab}" id="sec-${cat.num}">
+        <div class="section__head">
+          <span class="section__num">${cat.num}</span>
+          <div class="section__titles">
+            <h2 class="section__title">${esc(cat[lang])}</h2>
+            <div class="section__sub">${esc(secSub(cat))}</div>
+          </div>
+          <span class="section__rule"></span>
+        </div>
+        <div class="items">${rows}</div>
+      </section>`;
+  }).join('');
+  observeReveals();
+}
+
+/* secondary names: show the two languages that are NOT the active one */
+function altNames(it){
+  const order = ['ka','en','ru'].filter(l => l !== lang);
+  return order.map((l,i)=>
+    `<span class="${l==='ru'?'ru':''}">${esc(it[l])}</span>`
+  ).join('');
+}
+/* category subtitle: the other two language headings */
+function secSub(cat){
+  return ['ka','en','ru'].filter(l=>l!==lang).map(l=>cat[l]).join('  ·  ');
+}
+
+/* ============================================================
+   5) TAB NAVIGATION  (scrolls to first section of group)
+   ============================================================ */
+function bindTabs(){
+  $('#tabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab'); if(!btn) return;
+    const tab = btn.dataset.tab;
+    $$('.tab').forEach(t => t.classList.toggle('active', t===btn));
+    const target = $(`.section[data-tab="${tab}"]`);
+    if(target){
+      const y = target.getBoundingClientRect().top + window.scrollY - 138;
+      window.scrollTo({ top:y, behavior:'smooth' });
+    }
+  });
+}
+
+/* highlight the active tab as the user scrolls through sections */
+function bindScrollSpy(){
+  const sections = $$('.section');
+  const onScroll = () => {
+    if($('#search').value.trim()) return;       // skip while searching
+    const mid = window.scrollY + 180;
+    let current = sections[0];
+    for(const s of sections){ if(s.offsetTop <= mid) current = s; }
+    const tab = current?.dataset.tab;
+    $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab===tab));
+  };
+  window.addEventListener('scroll', onScroll, { passive:true });
+}
+
+/* ============================================================
+   6) SEARCH  (instant filter + highlight)
+   ============================================================ */
+function bindSearch(){
+  const input = $('#search'), clear = $('#searchClear'), empty = $('#empty');
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    clear.classList.toggle('show', q.length>0);
+    let anyVisible = false;
+
+    $$('.section').forEach(sec => {
+      let visibleInSec = 0;
+      $$('.item', sec).forEach(item => {
+        const hit = !q || item.dataset.search.includes(q);
+        item.style.display = hit ? '' : 'none';
+        if(hit){ visibleInSec++; anyVisible = true; }
+        highlight(item, q);
+      });
+      sec.style.display = visibleInSec ? '' : 'none';
+    });
+
+    empty.classList.toggle('show', !anyVisible);
+  });
+
+  clear.addEventListener('click', () => {
+    input.value = ''; input.dispatchEvent(new Event('input')); input.focus();
+  });
+}
+
+/* wrap matched substring of the visible name in <mark> */
+function highlight(item, q){
+  const nameEl = $('.item__name', item);
+  const raw = nameEl.textContent;
+  if(!q){ nameEl.innerHTML = esc(raw); return; }
+  const idx = raw.toLowerCase().indexOf(q);
+  if(idx === -1){ nameEl.innerHTML = esc(raw); return; }
+  nameEl.innerHTML = esc(raw.slice(0,idx)) + '<mark>' + esc(raw.slice(idx,idx+q.length)) + '</mark>' + esc(raw.slice(idx+q.length));
+}
+
+/* ============================================================
+   7) LANGUAGE SWITCH  (interface chrome)
+   ============================================================ */
+function applyI18n(){
+  const dict = I18N[lang];
+  $$('[data-i18n]').forEach(el => { if(dict[el.dataset.i18n]!=null) el.textContent = dict[el.dataset.i18n]; });
+  $$('[data-i18n-ph]').forEach(el => { if(dict[el.dataset.i18nPh]!=null) el.placeholder = dict[el.dataset.i18nPh]; });
+  document.documentElement.lang = lang;
+}
+function bindLang(){
+  $('#langswitch').addEventListener('click', e => {
+    const btn = e.target.closest('button'); if(!btn) return;
+    lang = btn.dataset.lang;
+    $$('#langswitch button').forEach(b => b.classList.toggle('active', b===btn));
+    applyI18n();
+    renderTabs(); bindTabsActiveReset();
+    renderMenu();
+    // re-run search filtering with the new language strings
+    $('#search').dispatchEvent(new Event('input'));
+  });
+}
+/* keep first tab active after re-render */
+function bindTabsActiveReset(){ const first=$('.tab'); if(first) first.classList.add('active'); }
+
+/* ============================================================
+   8) SCROLL REVEAL
+   ============================================================ */
+let io;
+function observeReveals(){
+  if(io) io.disconnect();
+  io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold:.12 });
+  $$('.reveal').forEach(el => io.observe(el));
+}
+
+/* ============================================================
+   9) INIT
+   ============================================================ */
+(function init(){
+  renderTabs();
+  renderMenu();
+  applyI18n();
+  bindTabs();
+  bindScrollSpy();
+  bindSearch();
+  bindLang();
+})();
+</script>
+</body>
+</html>
